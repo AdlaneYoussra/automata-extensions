@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automata-extensions"
+version = "0.1.0"
+description = "Extensions pedagogiques pour automata-lib 9.2.0"
+readme = "README.md"
+authors = [{name = "Adlane Youssra"}]
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["automata-lib==9.2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+visual = ["graphviz>=0.20"]
+docs = ["reportlab>=4.0"]
+
+[tool.setuptools.packages.find]
+include = ["automata_extensions*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
